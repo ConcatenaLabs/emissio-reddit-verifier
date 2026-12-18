@@ -2,7 +2,7 @@
 
 A Reddit app that proves a Reddit account to [Sequentia Emissio](https://github.com/ConcatenaLabs/emissio), the community rewards site for the Sequentia network. Emissio pays a small reward for linking an aged social account and requires at least one linked account before the launch payout, as a sybil deterrent without identity documents.
 
-Reddit no longer serves profile data to unauthenticated requests, and an app on Reddit's developer platform may not call an outside server. So the proof travels with the user: this app, installed on r/sequentia, signs a short statement about the logged-in user, and the user pastes it into Emissio.
+Reddit no longer serves profile data to unauthenticated requests, and an app on Reddit's developer platform (Devvit) runs inside Reddit: it cannot be called from outside Reddit and may not call an outside server. So the proof travels with the user: this app, installed on r/sequentia, signs a short statement about the logged-in user, and the user pastes it into Emissio.
 
 ## How it works
 
@@ -21,7 +21,7 @@ A second menu entry, **Join r/sequentia**, subscribes the user to the subreddit 
 ERV1.<base64url(payload)>.<base64url(HMAC-SHA256(secret, "ERV1." + base64url(payload)))>
 ```
 
-The payload is JSON with `u` (username), `c` (account created, Unix seconds), `e` (Emissio account code), `i` (issued) and `x` (expires). `src/token.ts` is the reference; Emissio's `verifications.go` verifies it with the same secret.
+The payload is JSON with `u` (username), `c` (account created, Unix seconds), `e` (Emissio account code), `i` (issued) and `x` (expires). `src/token.ts` is the reference; Emissio's `verifications.go` verifies it with the same secret, so any change to the format must be made in both repositories together.
 
 ## Layout
 
